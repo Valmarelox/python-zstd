@@ -22,6 +22,9 @@ classifiers = [
     "Topic :: System :: Archiving :: Compression",
 ]
 
+[project.optional-dependencies]
+test = ["pytest>=7.0", "zstandard>=0.20"]
+
 [project.urls]
 Homepage = "https://github.com/yourusername/python-zstd"
 Repository = "https://github.com/yourusername/python-zstd"
