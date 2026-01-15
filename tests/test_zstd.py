@@ -24,7 +24,7 @@ class TestZstdDecompression:
     @pytest.fixture
     def custom_zstd(self):
         """Get the custom zstd decompression function."""
-        from zstd_pure import decompress
+        from python_zstd import decompress
 
         return decompress
 
@@ -102,7 +102,7 @@ class TestZstdEdgeCases:
 
     @pytest.fixture
     def custom_zstd(self):
-        from zstd_pure import decompress
+        from python_zstd import decompress
 
         return decompress
 
@@ -200,27 +200,27 @@ class TestZstdErrorHandling:
 
     @pytest.fixture
     def custom_zstd(self):
-        from zstd_pure import decompress
+        from python_zstd import decompress
 
         return decompress
 
     def test_invalid_magic(self, custom_zstd):
         """Test handling of invalid magic number."""
-        from zstd_pure import CompressionError
+        from python_zstd import CompressionError
 
         with pytest.raises(CompressionError, match="Invalid zstd magic"):
             custom_zstd(b"\x00\x00\x00\x00")
 
     def test_truncated_header(self, custom_zstd):
         """Test handling of truncated data."""
-        from zstd_pure import CompressionError
+        from python_zstd import CompressionError
 
         with pytest.raises(CompressionError):
             custom_zstd(b"\x28\xb5")  # Partial magic
 
     def test_data_too_short(self, custom_zstd):
         """Test handling of data shorter than minimum frame size."""
-        from zstd_pure import CompressionError
+        from python_zstd import CompressionError
 
         with pytest.raises(CompressionError):
             custom_zstd(b"\x28")
