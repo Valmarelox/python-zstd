@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "python-zstd"
+name = "zstd-pure"
 version = "0.1.0"
 description = "Pure Python Zstandard (zstd) decompression"
 readme = "README.md"
@@ -26,5 +26,5 @@ classifiers = [
 test = ["pytest>=7.0", "zstandard>=0.20"]
 
 [project.urls]
-Homepage = "https://github.com/yourusername/python-zstd"
-Repository = "https://github.com/yourusername/python-zstd"
+Homepage = "https://github.com/yourusername/zstd-pure"
+Repository = "https://github.com/yourusername/zstd-pure"

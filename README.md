@@ -1,4 +1,4 @@
-# python-zstd
+# zstd-pure
 
 Pure Python Zstandard (zstd) decompression library.
 
@@ -12,13 +12,18 @@ Pure Python Zstandard (zstd) decompression library.
 ## Installation
 
 ```bash
-pip install python-zstd
+uv add zstd-pure
+```
+
+Or with pip:
+```bash
+pip install zstd-pure
 ```
 
 ## Usage
 
 ```python
-from python_zstd import decompress
+from zstd_pure import decompress
 
 # Decompress zstd data
 compressed_data = b'...'  # Your zstd compressed data
@@ -32,6 +37,13 @@ decompressed = decompress(compressed_data)
 - Performance is slower than C-based implementations
 
 For production use with large data, consider using the `zstandard` package which wraps the C library.
+
+## Development
+
+```bash
+uv sync --extra test
+uv run pytest
+```
 
 ## License
 
